@@ -87,7 +87,7 @@ bool DepartmentTree::loadFromFile(const string& filename) {
 
     inputFile.close();
 
-    cout << "\nDepartment loading summary:\n";
+    cout << "\nDepartment loading summary:\n"; 
     cout << "Accepted: " << accepted << "\n";
     cout << "Rejected: " << rejected << "\n";
 
