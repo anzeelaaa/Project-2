@@ -2,3 +2,4 @@ campus
 *.o
 .vscode/
 .DS_Store
+menu_program
