@@ -1,0 +1,23 @@
+Code Review
+Reviewer: Nansu Baniya (Member B)
+Module: DepartmentTree (Member C - Adebukola Adeyemi)
+Date: November 29, 2026
+
+I read DepartmentTree.cpp and checked it against the tree requirements in the spec.
+
+What works:
+- Loading, adding, and searching departments work correctly.
+- The hierarchy display, preorder, postorder, and level-order traversals are correct.
+- Statistics are correct for the sample tree, an empty tree, and a root-only tree.
+- The destructor deletes all nodes.
+
+Issues found:
+1. The load summary does not show the filename (LOAD-4).
+2. The unknown parent warning does not say which parent was not found.
+3. Empty-tree statistics are missing a message like "No departments are loaded."
+4. The file header does not include the author's name.
+
+Earlier issue (fixed):
+A push on November 29 deleted most of DepartmentTree.cpp and the project did not compile. This was fixed in the next push.
+
+Result: The module works. I sent the 4 small issues to Member C to fix.
