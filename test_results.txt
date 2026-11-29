@@ -172,7 +172,7 @@ test 12: missing connections file
 
 Description: Run the program with a data directory that has no connections.txt.
 
-Input: ./menu_program testdata/missing_connections (contains buildings.txt, facilities.txt, departments.txt from data/, but no connections.txt), then option 6 to view the graph.
+Input: ./menu_program testdata/missing_connections (contains buildings.txt, facilities.txt, departments.txt from data/, but no connections.txt), then option 5 to view the graph.
 
 Expected Result: An error naming the missing file, a load summary with 0 accepted and 0 rejected, the program continues without crashing, and every building shows (no connections).
 
@@ -195,7 +195,7 @@ pass
 
 test 13: BFS from connected building
 
-Description: Run BFS reachability (menu option 5) from a building that has connections.
+Description: Run BFS reachability (menu option 7) from a building that has connections.
 
 Input: Original data files, starting building: Library
 
@@ -322,7 +322,7 @@ Test 22: Shortest path, equal routes
 
 Description: Two routes have the same length; neighbor insertion order picks the route.
 
-Input: Original data files, option 18, start: library, destination: gym
+Input: Original data files, option 8, start: library, destination: gym
 
 Expected Result: Library, Student Union, Gym. Number of connections: 2
 
@@ -335,11 +335,28 @@ Number of connections: 2
 
 PASS
 
-Test 23: Shortest path, equal routes
+Test 23: Shortest path, equal routes (own test file)
+
+Description: Two routes from A to E with 3 connections each; C is A's first neighbor.
+
+Input: testdata/path_tie, option 8, start: A, destination: E
+
+Expected Result: A, C, D, E. Number of connections: 3
+
+Actual Result:
+A
+C
+D
+E
+Number of connections: 3
+
+PASS
+
+Test 24: Shortest path, longer route
 
 Description: Shortest path across several buildings.
 
-Input: Original data files, option 18, start: Library, destination: Engineering Building
+Input: Original data files, option 8, start: Library, destination: Engineering Building
 
 Expected Result: Library, Student Union, Science Building, Engineering Building. Number of connections: 3
 
@@ -357,7 +374,7 @@ Test 25: Shortest path, start equals destination
 
 Description: Start and destination are the same building.
 
-Input: Original data files, option 18, start: Library, destination: Library
+Input: Original data files, option 8, start: Library, destination: Library
 
 Expected Result: Library. Number of connections: 0
 Actual Result:
@@ -371,7 +388,7 @@ Test 26: Shortest path, no path
 
 Description: Two known buildings that are not connected.
 
-Input: Original data files, option 18, start: Library, destination: Observatory
+Input: Original data files, option 8, start: Library, destination: Observatory
 
 Expected Result: Message that no path exists.
 
@@ -384,7 +401,7 @@ Test 27: Shortest path, unknown start
 
 Description: Start building does not exist.
 
-Input: Original data files, option 18, start: Moon, destination: Gym
+Input: Original data files, option 8, start: Moon, destination: Gym
 
 Expected Result: Error naming "Moon" as not found; return to menu.
 
@@ -398,7 +415,7 @@ Test 28: Shortest path, unknown destination
 
 Description: Destination building does not exist.
 
-Input: Original data files, option 18, start: Library, destination: Pluto
+Input: Original data files, option 8, start: Library, destination: Pluto
 
 Expected Result: Error naming "Pluto" as not found; return to menu.
 
@@ -447,7 +464,7 @@ Test 31: Graph with no buildings
 
 Description: Report and shortest path with an empty buildings file.
 
-Input: testdata/empty_graph, option 17, then option 18 with A and B
+Input: testdata/empty_graph, option 17, then option 8 with A and B
 
 Expected Result: "No buildings are loaded." with 0 totals and 0 components; A and B not found; no crash.
 
