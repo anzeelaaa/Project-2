@@ -1,4 +1,7 @@
 
+// DepartmentTree.cpp
+// Member C - Department Tree Management
+
 #include "../include/DepartmentTree.h"
 #include <fstream>
 #include <algorithm>
@@ -23,7 +26,7 @@ DepartmentTree::~DepartmentTree() {
     deleteTree(root);
 }
 
-// Delete all nodes in the tree
+// Delete all nodes and release memory
 void DepartmentTree::deleteTree(Node* node) {
     if (node == nullptr) {
         return;
@@ -36,7 +39,7 @@ void DepartmentTree::deleteTree(Node* node) {
     delete node;
 }
 
-// Check if the tree is empty
+// Check whether the tree is empty
 bool DepartmentTree::isEmpty() const {
     return root == nullptr;
 }
@@ -44,6 +47,7 @@ bool DepartmentTree::isEmpty() const {
 // Convert text to lowercase
 string DepartmentTree::toLowerCase(const string& text) const {
     string result = text;
+
     transform(result.begin(), result.end(), result.begin(),
         [](unsigned char c) {
             return static_cast<char>(tolower(c));
@@ -52,7 +56,7 @@ string DepartmentTree::toLowerCase(const string& text) const {
     return result;
 }
 
-// Remove spaces at the beginning and end
+// Remove surrounding whitespace
 string DepartmentTree::trim(const string& text) const {
     size_t start = text.find_first_not_of(" \t\r\n");
 
@@ -65,13 +69,15 @@ string DepartmentTree::trim(const string& text) const {
     return text.substr(start, end - start + 1);
 }
 
-// Find a department by name
+// Find a department using case-insensitive search
 DepartmentTree::Node* DepartmentTree::findNode(
     const string& name) const {
 
     if (root == nullptr) {
         return nullptr;
     }
+
+    string searchName = toLowerCase(trim(name));
 
     queue<Node*> nodes;
     nodes.push(root);
@@ -80,7 +86,7 @@ DepartmentTree::Node* DepartmentTree::findNode(
         Node* current = nodes.front();
         nodes.pop();
 
-        if (toLowerCase(current->name) == toLowerCase(name)) {
+        if (toLowerCase(current->name) == searchName) {
             return current;
         }
 
@@ -92,7 +98,7 @@ DepartmentTree::Node* DepartmentTree::findNode(
     return nullptr;
 }
 
-// Add a department
+// Add a department to the tree
 bool DepartmentTree::addDepartment(
     const string& name, const string& parentName) {
 
@@ -104,20 +110,18 @@ bool DepartmentTree::addDepartment(
         return false;
     }
 
-    // Do not allow duplicate department names
     if (findNode(departmentName) != nullptr) {
         cout << "Department already exists.\n";
         return false;
     }
 
-    // First department becomes the root
+    // The first department becomes the root
     if (root == nullptr) {
         root = new Node(departmentName);
         cout << "Root department added successfully.\n";
         return true;
     }
 
-    // Find the parent department
     Node* parentNode = findNode(parent);
 
     if (parentNode == nullptr) {
@@ -125,15 +129,15 @@ bool DepartmentTree::addDepartment(
         return false;
     }
 
-    // Add the new department to its parent
     Node* newNode = new Node(departmentName, parentNode);
     parentNode->children.push_back(newNode);
 
     cout << "Department added successfully.\n";
+
     return true;
 }
 
-// Load departments from a file and report accepted/rejected records
+// Load departments and report accepted and rejected records
 bool DepartmentTree::loadFromFile(const string& filename) {
     ifstream inputFile(filename);
 
@@ -158,12 +162,12 @@ bool DepartmentTree::loadFromFile(const string& filename) {
 
         string cleanedLine = trim(line);
 
-        // Ignore blank lines and comment lines
+        // Ignore blank lines and comments
         if (cleanedLine.empty() || cleanedLine[0] == '#') {
             continue;
         }
 
-        // Each record must contain exactly one separator
+        // A valid record contains exactly one separator
         size_t separator = line.find('|');
 
         if (separator == string::npos ||
@@ -182,7 +186,7 @@ bool DepartmentTree::loadFromFile(const string& filename) {
         string parentName =
             trim(line.substr(separator + 1));
 
-        // Check for empty fields
+        // Reject empty fields
         if (departmentName.empty() || parentName.empty()) {
             cerr << filename << ":" << lineNumber
                  << ": Department or parent name is empty.\n";
@@ -191,11 +195,17 @@ bool DepartmentTree::loadFromFile(const string& filename) {
             continue;
         }
 
-        bool added = false;
+        // Reject duplicate department names
+        if (findNode(departmentName) != nullptr) {
+            cerr << filename << ":" << lineNumber
+                 << ": Duplicate department name.\n";
+
+            rejected++;
+            continue;
+        }
 
         // The first accepted department must be the root
         if (root == nullptr) {
-
             if (toLowerCase(parentName) != "none") {
                 cerr << filename << ":" << lineNumber
                      << ": First department must have NONE as parent.\n";
@@ -204,10 +214,10 @@ bool DepartmentTree::loadFromFile(const string& filename) {
                 continue;
             }
 
-            added = addDepartment(departmentName);
+            root = new Node(departmentName);
+            accepted++;
         }
         else {
-
             // Only the root can have NONE as its parent
             if (toLowerCase(parentName) == "none") {
                 cerr << filename << ":" << lineNumber
@@ -217,14 +227,21 @@ bool DepartmentTree::loadFromFile(const string& filename) {
                 continue;
             }
 
-            added = addDepartment(departmentName, parentName);
-        }
+            // Parent must already exist in the tree
+            Node* parentNode = findNode(parentName);
 
-        if (added) {
+            if (parentNode == nullptr) {
+                cerr << filename << ":" << lineNumber
+                     << ": Parent department not found.\n";
+
+                rejected++;
+                continue;
+            }
+
+            Node* newNode = new Node(departmentName, parentNode);
+            parentNode->children.push_back(newNode);
+
             accepted++;
-        }
-        else {
-            rejected++;
         }
     }
 
@@ -238,9 +255,14 @@ bool DepartmentTree::loadFromFile(const string& filename) {
     return true;
 }
 
-// Search for a department
+// Search for a department and display its information
 void DepartmentTree::searchDepartment(const string& name) const {
-    Node* found = findNode(trim(name));
+    if (trim(name).empty()) {
+        cout << "Department name cannot be empty.\n";
+        return;
+    }
+
+    Node* found = findNode(name);
 
     if (found == nullptr) {
         cout << "Department not found.\n";
@@ -270,7 +292,7 @@ void DepartmentTree::searchDepartment(const string& name) const {
     cout << "Depth: " << depth << endl;
 }
 
-// Display hierarchy with four spaces per level
+// Display hierarchy using four spaces per depth
 void DepartmentTree::displayPreorder(Node* node, int depth) const {
     if (node == nullptr) {
         return;
@@ -295,6 +317,7 @@ void DepartmentTree::displayHierarchy() const {
     }
 
     cout << "\nDepartment Hierarchy:\n";
+
     displayPreorder(root, 0);
 }
 
@@ -319,6 +342,7 @@ void DepartmentTree::displayPreorder() const {
     }
 
     cout << "\nPreorder Traversal:\n";
+
     preorder(root);
 }
 
@@ -343,10 +367,11 @@ void DepartmentTree::displayPostorder() const {
     }
 
     cout << "\nPostorder Traversal:\n";
+
     postorder(root);
 }
 
-// Level-order traversal using a queue
+// Display level-order traversal using a queue
 void DepartmentTree::displayLevelOrder() const {
     if (root == nullptr) {
         cout << "Department tree is empty.\n";
@@ -385,7 +410,7 @@ int DepartmentTree::countDepartments(Node* node) const {
     return count;
 }
 
-// Count departments without children
+// Count departments with no children
 int DepartmentTree::countLeaves(Node* node) const {
     if (node == nullptr) {
         return 0;
@@ -404,7 +429,7 @@ int DepartmentTree::countLeaves(Node* node) const {
     return count;
 }
 
-// Calculate tree height
+// Calculate the maximum depth of the tree
 int DepartmentTree::calculateHeight(Node* node, int depth) const {
     if (node == nullptr) {
         return -1;
