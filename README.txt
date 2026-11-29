@@ -19,9 +19,17 @@ FEATURES
 - Reject invalid records (wrong field count, empty fields, duplicates,
   unknown buildings) with warnings showing the file name, line number, and reason
 
+- Add departments under existing parent departments
+- Search departments without considering capitalization
+- Display the department hierarchy with indentation
+- Display preorder, postorder, and level-order traversals
+- Display department statistics, including total departments, leaf departments, and tree height
+- Validate department records and reject duplicate names, unknown parents, empty fields, and multiple roots
+- Handle empty department trees and missing department files without crashing
+
 BUILD
 From the project root directory:
-    g++ -std=c++17 -Wall -Wextra src/*.cpp -o campus
+    g++ -std=c++17 -Wall -Wextra -Iinclude src/*.cpp -o campus
 
 RUN
 Using the default data directory (data/):
@@ -38,21 +46,30 @@ neighbor indexes in the order connections were loaded. The same graph is used
 for display, degrees, BFS reachability, shortest path, and the connectivity
 report.
 
+DEPARTMENT TREE REPRESENTATION
+
+The department tree is a general tree that stores departments using parent-child relationships. Each node contains a department name, a parent pointer, and a vector of child pointers. Departments are stored in insertion order, and searching is case-insensitive.
+
+Preorder and postorder traversals use recursion, while level-order traversal uses a queue. Department statistics include the total number of departments, leaf departments, and tree height. An empty tree has a height of N/A. Departments added through the menu are stored in memory only. All dynamically allocated department nodes are deleted when the program exits.
+
 DIRECTORY LAYOUT
     include/              header files
                           BuildingLoader.h, Facility.h, FacilityLoader.h,
-                          HashTable.h, CampusGraph.h, ConnectionLoader.h
+                          HashTable.h, CampusGraph.h, ConnectionLoader.h,
+                          DepartmentTree.h
     src/                  source files
                           main.cpp, BuildingLoader.cpp, Facility.cpp,
                           FacilityLoader.cpp, HashTable.cpp,
-                          CampusGraph.cpp, ConnectionLoader.cpp
+                          CampusGraph.cpp, ConnectionLoader.cpp,
+                          DepartmentTree.cpp
     data/                 sample input files
                           buildings.txt, connections.txt,
                           facilities.txt, departments.txt
     testdata/             team test data
     README.txt            this file
     design_document.txt   hash function, collision strategy,
-                          graph representation, main classes
+                          graph representation, department tree,
+                          main classes
     test_results.txt      recorded tests and results
     CONTRIBUTIONS.txt     team member contributions
     .gitignore            excludes the executable and editor files
@@ -60,6 +77,6 @@ DIRECTORY LAYOUT
 TEAM MEMBERS
 
 1. Nansu Baniya(username = nansubaniya-sudo): Member B, built the campus graph (adjacency list) and the connection loader, and wrote graph display, degree counts, BFS reachability, shortest path, and the connectivity report. Added the graph options to the menu, made the graph test files, wrote Tests 9-16 and 22-31, and wrote the graph parts of the design document and README.
-2. Adebukola Adeyemi ( username = buki8222-alt) - Member C: department tree, traversals, department statistics
+2. Adebukola Adeyemi (username = buki8222-alt): Member C, implemented the department tree, department loading and validation, addition and searching, hierarchy display, preorder, postorder, and level-order traversals, department statistics, and memory cleanup. 
 3. Anzeela Mahmood (username = anzeelaaa) - Member A: facility records, custom hash table, ID search, name and category search, category report
 
