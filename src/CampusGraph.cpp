@@ -92,7 +92,7 @@ void CampusGraph::displayGraph() const{
 	for (int i=0; i<static_cast<int>(names_.size()); i++){
 		cout<<names_[i]<<" : ";
 		if (adjacency_[i].empty()){
-			cout<<"(no connection)";
+			cout<<"(no connections)";
 		}
 		else{
 			for (size_t k=0; k<adjacency_[i].size(); k++){

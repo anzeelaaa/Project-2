@@ -44,10 +44,8 @@ static void warnConnection(const string& filename, int lineNumber, const string&
 
 //prints summary 
 
-static void printConnectionSummary (const ConnectionLoadStats& stats){
-	cout<<"\nConnection Loading Summary"<<endl;
-	cout<<"Accepted: "<<stats.accepted<<endl;
-	cout<<"rejected: "<<stats.rejected<<endl;
+static void printConnectionSummary (const string& filename, const ConnectionLoadStats& stats){
+	cout<<filename<<": "<<stats.accepted<<" accepted, "<<stats.rejected<<" rejected"<<endl;
 }
 
 //check order 
@@ -56,8 +54,8 @@ ConnectionLoadStats loadConnections(const string& filename, CampusGraph& graph){
 	ConnectionLoadStats stats={0,0};
 	ifstream inputFile(filename);
 	if (!inputFile.is_open()){
-		cout<<"error:could not open"<<filename<<"; treat it as empty"<<endl;
-		printConnectionSummary(stats);
+		cout<<"Error: could not open "<<filename<<"; treating it as empty"<<endl;
+		printConnectionSummary(filename, stats);
 		return stats;
 	}
 
@@ -115,7 +113,7 @@ ConnectionLoadStats loadConnections(const string& filename, CampusGraph& graph){
     	}
 
     inputFile.close();
-    printConnectionSummary(stats);
+    printConnectionSummary(filename, stats);
     return stats;
 }
 
