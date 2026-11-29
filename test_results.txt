@@ -734,3 +734,134 @@ Tree height: N/A
 The program continued running and displayed the main menu.
 
 PASS
+Test 46: Add a Department Under an Existing Parent
+
+Description: Test adding a new department under an existing parent department.
+
+Input: Original data files, menu option 9.
+
+Department name: Information Technology
+Parent department: College of Engineering
+
+Expected Result: Information Technology should be successfully added under College of Engineering.
+
+Actual Result:
+Department added successfully.
+
+PASS
+
+
+Test 47: Case-Insensitive Department Search
+
+Description: Test searching for a department using lowercase letters.
+
+Input: Menu option 10, department name: information technology.
+
+Expected Result: Information Technology should be found with the correct parent, direct children, and depth.
+
+Actual Result:
+Department: Information Technology
+Parent: College of Engineering
+Direct children: 0
+Depth: 2
+
+PASS
+
+
+Test 48: Reject Duplicate Department Names
+
+Description: Test whether duplicate department names are rejected regardless of capitalization.
+
+Input: Menu option 9.
+
+Department name: computer science
+Parent department: College of Engineering
+
+Expected Result: The department should be rejected because Computer Science already exists.
+
+Actual Result:
+Department already exists.
+
+PASS
+
+
+Test 49: Reject Unknown Parent Department
+
+Description: Test adding a department under a parent that does not exist.
+
+Input: Menu option 9.
+
+Department name: Cybersecurity
+Parent department: Unknown College
+
+Expected Result: The new department should be rejected because the parent department does not exist.
+
+Actual Result:
+Parent department not found.
+
+PASS
+
+
+Test 50: Search for a Nonexistent Department
+
+Description: Test searching for a department that does not exist.
+
+Input: Menu option 10, department name: Unknown Department.
+
+Expected Result: The program should display a department not found message and return to the menu.
+
+Actual Result:
+Department not found.
+
+The program returned to the main menu.
+
+PASS
+
+
+Test 51: Updated Department Statistics
+
+Description: Test whether department statistics are updated after adding a new department.
+
+Input: Menu option 15 after successfully adding Information Technology under College of Engineering.
+
+Expected Result: 8 departments, 5 leaf departments, and tree height 2.
+
+Actual Result:
+Total departments: 8
+Leaf departments: 5
+Tree height: 2
+
+PASS
+
+
+Test 52: Department Additions Stored in Memory Only
+
+Description: Test whether departments added through the menu are removed when the program is restarted.
+
+Input: Exit the program using option 18, restart using the original data files, search for Information Technology using option 10, and display statistics using option 15.
+
+Expected Result: Information Technology should no longer exist, and the original department statistics should be restored.
+
+Actual Result:
+Department not found.
+
+Department Statistics:
+Total departments: 7
+Leaf departments: 4
+Tree height: 2
+
+PASS
+
+
+Test 53: Reject Empty Department Name
+
+Description: Test whether the program rejects an empty department name.
+
+Input: Menu option 9, press Enter without entering a department name.
+
+Expected Result: The program should reject the empty department name.
+
+Actual Result:
+Department name cannot be empty.
+
+PASS
