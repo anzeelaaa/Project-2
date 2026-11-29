@@ -310,7 +310,7 @@ Test 21: Facility Category Report
 
 Description: Test whether the category report correctly groups facilities and counts the facilities in each category.
 
-Input: Select menu option 5
+Input: Select menu option 16
 
 Expected Result: All facilities should be displayed under their respective categories, with the correct count for each category and percentage and the total number of facilities.
 
@@ -478,7 +478,7 @@ Error: destination building "B" was not found.
 
 PASS
 
-Test 22: Multiple Facilities with the Same Name
+Test 32: Multiple Facilities with the Same Name
 
 Description: Test searching for multiple facilities that share the same name but have different IDs.
 
@@ -493,7 +493,7 @@ Actual Result: Both facilities (F020 and F021) were displayed
 
 PASS
 
-Test 32: Category Report with Different Capitalization
+Test 33: Category Report with Different Capitalization
 
 Description: Test whether categories with different capitalization are grouped together.
 
