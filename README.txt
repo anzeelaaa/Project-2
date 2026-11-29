@@ -14,6 +14,8 @@ FEATURES
 - View the campus graph: each building and its connected buildings
 - Display total buildings, total connections, and each building's degree
 - Find all buildings reachable from a starting building using BFS, with distances
+- Find the shortest path (fewest connections) between two buildings using BFS
+- Graph connectivity report: highest-degree buildings, isolated buildings, and connected components
 - Reject invalid records (wrong field count, empty fields, duplicates,
   unknown buildings) with warnings showing the file name, line number, and reason
 
@@ -28,6 +30,13 @@ Using a different data directory (optional argument):
     ./campus testdata/<folder>
 The folder should contain buildings.txt, connections.txt, facilities.txt,
 and departments.txt. A missing file is reported and treated as empty.
+
+GRAPH REPRESENTATION
+The campus graph is an undirected, unweighted adjacency list. Buildings are
+stored in a vector in buildings.txt order, and each building has a vector of
+neighbor indexes in the order connections were loaded. The same graph is used
+for display, degrees, BFS reachability, shortest path, and the connectivity
+report.
 
 DIRECTORY LAYOUT
     include/              header files
@@ -50,7 +59,7 @@ DIRECTORY LAYOUT
 
 TEAM MEMBERS
 
-1. Nansu Baniya (username = nansubaniya22-sudo) - Member B: campus graph and BFS
+1. Nansu Baniya(username = nansubaniya-sudo): Member B, built the campus graph (adjacency list) and the connection loader, and wrote graph display, degree counts, BFS reachability, shortest path, and the connectivity report. Added the graph options to the menu, made the graph test files, wrote Tests 9-16 and 22-31, and wrote the graph parts of the design document and README.
 2. Adebukola Adeyemi ( username = buki8222-alt) - Member C: department tree, traversals, department statistics
 3. Anzeela Mahmood (username = anzeelaaa) - Member A: facility records, custom hash table, ID search, name and category search, category report
 
