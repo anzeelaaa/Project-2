@@ -13,6 +13,30 @@ Shortest Path: The shortest path uses the same BFS as reachability, plus a paren
 
 Connectivity Report: The report prints total buildings and connections, every building tied for the highest degree, and isolated buildings (degree 0), or None. Connected components are counted by looping through buildings in order and starting a new BFS from each building that has not been visited yet; each new BFS is one component. An isolated building is a component by itself. If there are no buildings, the report shows a message with zero totals.
 
+**Representation of Department Tree:**
+
+The tree structure is used to create the department tree. Each node stores the name of a department, pointer to its parent and array of pointers to its children. The University is the root of the tree. The department may have children. And the order of adding children is kept in the node.
+
+**Department. Validation:**
+
+The loader loads departments from departments.txt, where on each line the name of the department and the parent department are stored separated by the pipe. Empty lines and comments are skipped. The names of the departments are compared ignoring the case sensitivity. Invalid records (records which contain invalid data, department names, empty fields, unknown parent and additional root departments) are rejected. The name of the file, the line number and the reason of rejection are displayed for each rejected record, as well as the statistics of rejected and accepted records.
+
+**Department. Search:**
+
+It is possible to add departments to the parent departments. If the tree is empty, then the first added department will be the root of the tree and doesn't have a parent department. The search is done without case sensitivity. Displays the name of the department, the name of its parent department, the amount of children and depth of the department. Departments added via the menu are kept in the memory.
+
+**Tree Traversals:**
+
+In preorder tree traversal parent is traversed before its children; while in postorder parent is traversed after its children. Both traversals are performed with the help of recursion. Level order traversal uses the queue to traverse departments by levels. Hierarchical tree is printed with indentation on each level, equal to four spaces.
+
+**Department Statistics:**
+
+The program finds the total amount of departments, amount of leaf departments and the height of the tree using recursive function. Leaf department is the department which hasn't got children. The root department has depth zero. If the tree is empty, the report will show 0 departments, 0 leaves and the height is equal to N/A.
+
+**Memory Management:**
+
+Each department is created dynamically. The DepartmentTree destructor clears the tree recursively from the memory.
+
 Main Classes and Modules:
 
 Facility: Stores facility information, including facility ID, name, building name, and category.
