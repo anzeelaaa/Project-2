@@ -505,3 +505,232 @@ Expected Result: The facility should be grouped under the existing Library categ
 Actual Result: All three Library facilities were grouped under one Library heading. Total in category: 3. Percentage: 27.3%.
 
 PASS
+
+Department Tree Tests (Member C)
+
+Test 33: Valid Department Records
+
+Description: Test loading valid department records from the original dataset.
+
+Input: Original data/departments.txt.
+
+Expected Result: All 7 valid department records should load successfully.
+
+Actual Result:
+Accepted: 7
+Rejected: 0
+
+PASS
+
+
+Test 34: Department Hierarchy
+
+Description: Test whether the department hierarchy is displayed with the correct indentation and parent-child relationships.
+
+Input: Original data files, menu option 11.
+
+Expected Result: University should be displayed as the root, followed by its colleges and their departments with four spaces of indentation per level.
+
+Actual Result:
+
+University
+    College of Engineering
+        Computer Science
+        Electrical Engineering
+    College of Science
+        Mathematics
+        Physics
+
+PASS
+
+
+Test 35: Preorder Traversal
+
+Description: Test whether the department tree visits each parent before its children.
+
+Input: Original data files, menu option 12.
+
+Expected Result: University, College of Engineering, Computer Science, Electrical Engineering, College of Science, Mathematics, Physics.
+
+Actual Result:
+University
+College of Engineering
+Computer Science
+Electrical Engineering
+College of Science
+Mathematics
+Physics
+
+PASS
+
+
+Test 36: Postorder Traversal
+
+Description: Test whether child departments are visited before their parent departments.
+
+Input: Original data files, menu option 13.
+
+Expected Result: Computer Science, Electrical Engineering, College of Engineering, Mathematics, Physics, College of Science, University.
+
+Actual Result:
+Computer Science
+Electrical Engineering
+College of Engineering
+Mathematics
+Physics
+College of Science
+University
+
+PASS
+
+
+Test 37: Level-Order Traversal
+
+Description: Test whether departments are visited level by level in insertion order.
+
+Input: Original data files, menu option 14.
+
+Expected Result: University, College of Engineering, College of Science, Computer Science, Electrical Engineering, Mathematics, Physics.
+
+Actual Result:
+University
+College of Engineering
+College of Science
+Computer Science
+Electrical Engineering
+Mathematics
+Physics
+
+PASS
+
+
+Test 38: Department Statistics
+
+Description: Test the total number of departments, leaf departments, and tree height.
+
+Input: Original data files, menu option 15.
+
+Expected Result: 7 departments, 4 leaf departments, and height 2.
+
+Actual Result:
+Total departments: 7
+Leaf departments: 4
+Tree height: 2
+
+PASS
+
+
+Test 39: Invalid Department Records
+
+Description: Test duplicate department names, unknown parents, incorrect field counts, empty fields, multiple roots, comment lines, blank lines, and case-insensitive parent matching.
+
+Input: testdata/department_validation/departments.txt
+
+Expected Result: 4 valid records should be accepted and 7 invalid records should be rejected with filename, line number, and reason.
+
+Actual Result:
+Line 6: Duplicate department name.
+Line 7: Parent department not found.
+Line 8: Invalid record format.
+Line 9: Department or parent name is empty.
+Line 10: Department or parent name is empty.
+Line 11: Only the root can have NONE as parent.
+Line 12: Invalid record format.
+
+Accepted: 4
+Rejected: 7
+
+The program continued running without crashing.
+
+PASS
+
+
+Test 40: Empty Department Tree
+
+Description: Test hierarchy, preorder, postorder, level-order, and statistics when the department file is empty.
+
+Input: testdata/path_tie, menu options 11, 12, 13, 14, and 15.
+
+Expected Result: All hierarchy and traversal options should indicate that the tree is empty. Statistics should show 0 departments, 0 leaves, and height N/A.
+
+Actual Result:
+Options 11, 12, 13, and 14 displayed:
+Department tree is empty.
+
+Option 15 displayed:
+Total departments: 0
+Leaf departments: 0
+Tree height: N/A
+
+PASS
+
+
+Test 41: Adding a Root to an Empty Tree
+
+Description: Test adding the first department when the department tree is empty.
+
+Input: testdata/path_tie, menu option 9, department name: University.
+
+Expected Result: University should become the root department without requiring a parent.
+
+Actual Result: University was successfully added as the root department, as confirmed by the department search and statistics.
+
+PASS
+
+
+Test 42: Case-Insensitive Root Department Search
+
+Description: Test searching for the root department using lowercase input.
+
+Input: Menu option 10, department name: university.
+
+Expected Result: University should be found with no parent, 0 direct children, and depth 0.
+
+Actual Result:
+Department: University
+Parent: None
+Direct children: 0
+Depth: 0
+
+PASS
+
+
+Test 43: Root-Only Department Statistics
+
+Description: Test department statistics when the tree contains only the root.
+
+Input: Menu option 15 after adding University to an empty tree.
+
+Expected Result: 1 department, 1 leaf department, and height 0.
+
+Actual Result:
+Total departments: 1
+Leaf departments: 1
+Tree height: 0
+
+PASS
+
+
+Test 44: Missing Department File
+
+Description: Test whether the program handles a missing departments.txt file without crashing.
+
+Input: testdata/missing_departments, followed by menu option 15.
+
+Expected Result: An error identifying the missing file should be displayed. The program should continue running and treat the department tree as empty.
+
+Actual Result:
+Error: Could not open testdata/missing_departments/departments.txt.
+
+Department loading summary:
+Accepted: 0
+Rejected: 0
+
+Department Statistics:
+Total departments: 0
+Leaf departments: 0
+Tree height: N/A
+
+The program continued running and displayed the main menu.
+
+PASS
