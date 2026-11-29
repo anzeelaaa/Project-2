@@ -62,7 +62,7 @@ void displayMenu()
     cout << "16. Facility category report" << endl;
     cout << "17. Graph connectivity report" << endl;
 
-    cout << "\n18. Exit" << endl;
+    cout << "\n0. Exit" << endl;
     cout << "\nEnter your choice: ";
 }
 
@@ -508,8 +508,8 @@ int main(int argc, char* argv[])
             graph.displayConnectivityReport();
         }
 
-        // Option 18: Exit
-        else if (choice == "18")
+        // Option 0: Exit
+        else if (choice == "0")
         {
             cout << "Exiting Campus Management System."
                  << endl;
@@ -519,10 +519,10 @@ int main(int argc, char* argv[])
         else
         {
             cout << "Invalid choice. Please enter a number "
-                 << "from 1 to 18." << endl;
+                 << "from 0 to 17." << endl;
         }
 
-    } while (choice != "18");
+    } while (choice != "0");
 
     return 0;
 }
