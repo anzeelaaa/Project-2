@@ -508,7 +508,7 @@ PASS
 
 Department Tree Tests (Member C)
 
-Test 33: Valid Department Records
+Test 34: Valid Department Records
 
 Description: Test loading valid department records from the original dataset.
 
@@ -523,7 +523,7 @@ Rejected: 0
 PASS
 
 
-Test 34: Department Hierarchy
+Test 35: Department Hierarchy
 
 Description: Test whether the department hierarchy is displayed with the correct indentation and parent-child relationships.
 
@@ -544,7 +544,7 @@ University
 PASS
 
 
-Test 35: Preorder Traversal
+Test 36: Preorder Traversal
 
 Description: Test whether the department tree visits each parent before its children.
 
@@ -564,7 +564,7 @@ Physics
 PASS
 
 
-Test 36: Postorder Traversal
+Test 37: Postorder Traversal
 
 Description: Test whether child departments are visited before their parent departments.
 
@@ -584,7 +584,7 @@ University
 PASS
 
 
-Test 37: Level-Order Traversal
+Test 38: Level-Order Traversal
 
 Description: Test whether departments are visited level by level in insertion order.
 
@@ -604,7 +604,7 @@ Physics
 PASS
 
 
-Test 38: Department Statistics
+Test 39: Department Statistics
 
 Description: Test the total number of departments, leaf departments, and tree height.
 
@@ -620,7 +620,7 @@ Tree height: 2
 PASS
 
 
-Test 39: Invalid Department Records
+Test 40: Invalid Department Records
 
 Description: Test duplicate department names, unknown parents, incorrect field counts, empty fields, multiple roots, comment lines, blank lines, and case-insensitive parent matching.
 
@@ -645,7 +645,7 @@ The program continued running without crashing.
 PASS
 
 
-Test 40: Empty Department Tree
+Test 41: Empty Department Tree
 
 Description: Test hierarchy, preorder, postorder, level-order, and statistics when the department file is empty.
 
@@ -665,7 +665,7 @@ Tree height: N/A
 PASS
 
 
-Test 41: Adding a Root to an Empty Tree
+Test 42: Adding a Root to an Empty Tree
 
 Description: Test adding the first department when the department tree is empty.
 
@@ -678,7 +678,7 @@ Actual Result: University was successfully added as the root department, as conf
 PASS
 
 
-Test 42: Case-Insensitive Root Department Search
+Test 43: Case-Insensitive Root Department Search
 
 Description: Test searching for the root department using lowercase input.
 
@@ -695,7 +695,7 @@ Depth: 0
 PASS
 
 
-Test 43: Root-Only Department Statistics
+Test 44: Root-Only Department Statistics
 
 Description: Test department statistics when the tree contains only the root.
 
@@ -711,7 +711,7 @@ Tree height: 0
 PASS
 
 
-Test 44: Missing Department File
+Test 45: Missing Department File
 
 Description: Test whether the program handles a missing departments.txt file without crashing.
 
