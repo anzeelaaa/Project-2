@@ -168,22 +168,28 @@ rejected: 2
 
 pass
 
-test 12: missing connections file 
+test 12: missing connections file
 
-Description: attempt to run the program when connections.txt does not exist.
+Description: Run the program with a data directory that has no connections.txt.
 
-Input: data/connections.txt removed.
+Input: ./menu_program testdata/missing_connections (contains buildings.txt, facilities.txt, departments.txt from data/, but no connections.txt), then option 6 to view the graph.
 
-Expected Result: an error naming the file should be displayed, the file treated as empty, and the program should continue without crashing. all buildings should show no connections.
+Expected Result: An error naming the missing file, a load summary with 0 accepted and 0 rejected, the program continues without crashing, and every building shows (no connections).
 
 Actual Result:
-error:could not opendata/connections.txt; treat it as empty
-Connection loading summary
-Accepted: 0
-rejected: 0
-Option 3 showed all 7 buildings with (no connection). the program did not crash.
+Error: could not open testdata/missing_connections/connections.txt; treating it as empty
+testdata/missing_connections/connections.txt: 0 accepted, 0 rejected
+Library : (no connections)
+Student Union : (no connections)
+Science Building : (no connections)
+Engineering Building : (no connections)
+Business Building : (no connections)
+Gym : (no connections)
+Observatory : (no connections)
+The program did not crash.
 
 pass
+
 
 10.3: 
 
