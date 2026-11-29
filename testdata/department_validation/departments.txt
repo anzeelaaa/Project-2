@@ -1,0 +1,13 @@
+# Department validation test
+
+University|NONE
+College of Engineering|University
+Computer Science|College of Engineering
+computer science|College of Engineering
+Cybersecurity|Unknown College
+Invalid Record
+|University
+Mathematics|
+Another University|NONE
+Physics|University|Extra
+College of Science|university
